@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情熱大陸風 台本 ― 西垣雄一</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400&family=IM+Fell+English+SC&display=swap');
+
+  :root {
+    --bg: #0e0d0b;
+    --surface: #161410;
+    --border: #2e2b26;
+    --accent: #c8a96e;
+    --accent2: #7a9e8c;
+    --text: #e8e4dc;
+    --muted: #8a8478;
+    --scene-bg: #13120f;
+    --edit-glow: rgba(200,169,110,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,13,11,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .toolbar-title {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-right: auto;
+  }
+  .tb-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 11px;
+    padding: 5px 14px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .tb-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tb-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(200,169,110,0.08); }
+  .tb-btn.primary { border-color: var(--accent2); color: var(--accent2); }
+  .tb-btn.primary:hover { background: rgba(122,158,140,0.12); }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 52px 36px 36px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .header-label {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+  .header-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .header-subtitle {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .meta-item span {
+    color: var(--accent2);
+    margin-right: 4px;
+  }
+
+  /* ── SCENE ── */
+  .scenes { padding: 0 24px 60px; }
+
+  .scene {
+    border-bottom: 1px solid var(--border);
+    padding: 28px 12px;
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 0 24px;
+    transition: background 0.2s;
+  }
+  .scene:hover { background: rgba(255,255,255,0.012); }
+
+  .scene-num {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+    gap: 6px;
+  }
+  .num-label {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+  }
+  .num-val {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 26px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .time-val {
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--border);
+    padding: 2px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .scene-body { display: flex; flex-direction: column; gap: 14px; }
+
+  .scene-subtitle {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+    margin-bottom: 2px;
+  }
+
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .editable {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--text);
+    border-radius: 3px;
+    padding: 8px 10px;
+    transition: background 0.2s, box-shadow 0.2s;
+    min-height: 40px;
+    white-space: pre-wrap;
+  }
+  .editable:focus {
+    outline: none;
+    background: var(--edit-glow);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  body.edit-mode .editable {
+    cursor: text;
+    background: rgba(255,255,255,0.025);
+  }
+  body.edit-mode .editable:hover {
+    background: rgba(200,169,110,0.07);
+  }
+
+  .narration {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    color: #d0cbc1;
+    line-height: 2;
+  }
+  .dialogue {
+    font-size: 13px;
+    color: var(--accent);
+    line-height: 1.9;
+    font-style: italic;
+  }
+  .visual {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .se {
+    font-size: 11.5px;
+    color: var(--accent2);
+    line-height: 1.7;
+  }
+
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+  .tag-v { background: rgba(200,169,110,0.12); color: var(--accent); }
+  .tag-n { background: rgba(122,158,140,0.12); color: var(--accent2); }
+  .tag-s { background: rgba(255,255,255,0.06); color: var(--muted); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--accent);
+    color: #0e0d0b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 22px;
+    border-radius: 3px;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── DIVIDER ── */
+  .act-divider {
+    margin: 8px 12px;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .act-divider::before, .act-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border));
+  }
+  .act-divider::after { background: linear-gradient(270deg, transparent, var(--border)); }
+  .act-name {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOOLBAR -->
+
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-label">Documentary Script</div>
+  <div class="header-title" id="mainTitle">不動産 ―― 丹波に灯る、謙虚な再生 ――</div>
+  <div class="header-subtitle" id="subTitle">情熱大陸風ドキュメンタリー</div>
+  <div class="header-meta">
+    <div class="meta-item"><span>●</span>全8コマ</div>
+    <div class="meta-item"><span>●</span>総尺 180秒</div>
+    <div class="meta-item"><span>●</span>兵庫県丹波市</div>
+    <div class="meta-item"><span>●</span>丹波の空き家相談所</div>
+  <div class="meta-item"><span>●</span>出力：2026/5/8 16:54:11</div></div>
+</div>
+
+<!-- SCENES -->
+<div class="scenes">
+
+  <!-- ACT 1 -->
+  <div class="act-divider"><div class="act-name">Act I — Opening</div></div>
+
+  <!-- 01 -->
+  <div class="scene">
+    <div class="scene-num">
+      <div class="num-label">Scene</div>
+      <div class="num-val">01</div>
+      <div class="time-val">0:00–0:20</div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-subtitle">静かな始まり</div>
+      <div class="tag-row"><span class="tag tag-v">映像</span></div>
+      <div class="field-group">
+        <div class="editable visual">丹波の深い霧。その中を一人の男が、古びた空き家へ向かって歩いていく。鍵を開ける乾いた音。古い扉が重々しく軋む。</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-n">ナレーション</span></div>
+      <div class="field-group">
+        <div class="editable narration">「兵庫県丹波市に、ちょっと変わった仕事をしている人がいる。誰もが『価値がない』と見捨てた場所に、彼は一人、明かりを灯し続けている」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-s">SE / BGM</span></div>
+      <div class="field-group">
+        <div class="editable se">静寂。遠くで鳥の声。霧の中の足音。扉の軋み音。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="scene">
+    <div class="scene-num">
+      <div class="num-label">Scene</div>
+      <div class="num-val">02</div>
+      <div class="time-val">0:20–0:35</div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-subtitle">人物紹介</div>
+      <div class="tag-row"><span class="tag tag-v">映像</span></div>
+      <div class="field-group">
+        <div class="editable visual">埃の舞う室内。柱の傷を慈しむように確認する西垣のアップ。ふとカメラを意識し、小さく会釈する（インタビュー映像）。
+テロップ：「西垣雄一（〇〇歳） 丹波の空き家相談所 代表理事」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-n">ナレーション</span></div>
+      <div class="field-group">
+        <div class="editable narration">「西垣雄一。仕事は――『空き家の再生』」</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="scene">
+    <div class="scene-num">
+      <div class="num-label">Scene</div>
+      <div class="num-val">03</div>
+      <div class="time-val">0:35–1:00</div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-subtitle">静かな仕事風景</div>
+      <div class="tag-row"><span class="tag tag-v">映像</span></div>
+      <div class="field-group">
+        <div class="editable visual">現地調査の様子。メジャーで丁寧に測り、図面に書き込む。派手な動きはなく、ただ黙々と家と対話する。</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-n">ナレーション</span></div>
+      <div class="field-group">
+        <div class="editable narration">「粘り強く、ゆっくりと。効率とは無縁の場所で、彼は家と、そしてその奥にある住人の思いと向き合っている」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-s">SE / BGM</span></div>
+      <div class="field-group">
+        <div class="editable se">メジャーの金属音。鉛筆の走る音。静かなアコースティックギター。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 2 -->
+  <div class="act-divider"><div class="act-name">Act II — Past</div></div>
+
+  <!-- 04 -->
+  <div class="scene">
+    <div class="scene-num">
+      <div class="num-label">Scene</div>
+      <div class="num-val">04</div>
+      <div class="time-val">1:00–1:20</div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-subtitle">過去への入り口</div>
+      <div class="tag-row"><span class="tag tag-v">映像【イラスト】</span></div>
+      <div class="field-group">
+        <div class="editable visual">夜の三宮。ネオンの下、無言で立ち尽くすホスト時代の西垣。</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-n">ナレーション</span></div>
+      <div class="field-group">
+        <div class="editable narration">「今でこそ穏やかに笑う彼だが、その道程は、あまりに長い遠回りだった。三宮の夜。全く喋らないホスト。焼き鳥屋でのバイト。それは、何者にもなれない自分を持て余す日々だった」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-s">SE / BGM</span></div>
+      <div class="field-group">
+        <div class="editable se">都会の雑踪。遠くから流れるクラブミュージック。わずかに不安定なピアノ。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="scene">
+    <div class="scene-num">
+      <div class="num-label">Scene</div>
+      <div class="num-val">05</div>
+      <div class="time-val">1:20–2:00</div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-subtitle">運命の出会いと、9年間の迷走</div>
+      <div class="tag-row"><span class="tag tag-v">映像【イラスト】</span></div>
+      <div class="field-group">
+        <div class="editable visual">30歳、あてもなく丹波へ帰る西垣。不動産屋の社長に拾われるシーン。その後、独立するが不動産以外の名刺が重なっていく。</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-n">ナレーション</span></div>
+      <div class="field-group">
+        <div class="editable narration">「30歳。あてもなく故郷・丹波へ。何の知識も資格もない自分を、一人の社長が拾ってくれた。宅建も取得し、一から育ててもらった恩。しかし、独立した彼はなぜか不動産から目を背け、別の仕事ばかりに手を出す。不動産業者としての責任――『免許』という重圧から逃げるように遠回りした9年間。生活のために金を借り、返済のためにまた借りる。どん底の茹でガエル状態。彼は、自分自身の人生からも逃げていた。やがて、貯金は底をついた」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-s">SE / BGM</span></div>
+      <div class="field-group">
+        <div class="editable se">時間の経過を感じさせる音楽。名刺が積み重なる音（フォーリー）。だんだん重くなるBGM。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 3 -->
+  <div class="act-divider"><div class="act-name">Act III — Turning Point</div></div>
+
+  <!-- 06 -->
+  <div class="scene">
+    <div class="scene-num">
+      <div class="num-label">Scene</div>
+      <div class="num-val">06</div>
+      <div class="time-val">2:00–2:30</div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-subtitle">運命の一本の電話</div>
+      <div class="tag-row"><span class="tag tag-v">映像</span></div>
+      <div class="field-group">
+        <div class="editable visual">インタビュー映像。当時の絶望と、光が差した瞬間を静かに語る西垣。</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-n">ナレーション</span></div>
+      <div class="field-group">
+        <div class="editable narration">「その時だった。昔の客から一本の電話が入る。それが、彼を暗闇から救い出した」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-v">セリフ（インタビュー）</span></div>
+      <div class="field-group">
+        <div class="editable dialogue">「奇跡ですよね。大きな仕事が決まって。その時、思い知ったんです。……ああ、やっぱり僕は、不動産なんやな、って」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-s">SE / BGM</span></div>
+      <div class="field-group">
+        <div class="editable se">電話の着信音。静寂。そして、わずかに光が差すような弦楽器。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="scene">
+    <div class="scene-num">
+      <div class="num-label">Scene</div>
+      <div class="num-val">07</div>
+      <div class="time-val">2:30–2:50</div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-subtitle" style="color: var(--accent); border-color: var(--accent);">クライマックス ―― 社長の教え</div>
+      <div class="tag-row"><span class="tag tag-v">映像</span></div>
+      <div class="field-group">
+        <div class="editable visual">再生された家の縁側。庭を眺めながら、自分に言い聞かせるように語る。</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-n">ナレーション</span></div>
+      <div class="field-group">
+        <div class="editable narration">「絶望の淵で、かつて自分を育ててくれた社長の言葉が、鮮烈に蘇った」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-v">セリフ（本人コメント）</span></div>
+      <div class="field-group">
+        <div class="editable dialogue">「大工さんは家を建てられる。でも、僕ら不動産屋には何の技術もないんです。人のふんどしで商売させてもらってるだけ。だから、自慢できるもんなんかない。絶対に謙虚さを忘れるな。……あの遠回りの9年は、このことに気づくために必要な時間だったんです」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-s">SE / BGM</span></div>
+      <div class="field-group">
+        <div class="editable se">縁側から聞こえる庭の風。BGMは消え、声だけが響く。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 4 -->
+  <div class="act-divider"><div class="act-name">Act IV — Closing</div></div>
+
+  <!-- 08 -->
+  <div class="scene">
+    <div class="scene-num">
+      <div class="num-label">Scene</div>
+      <div class="num-val">08</div>
+      <div class="time-val">2:50–3:00</div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-subtitle">ラスト</div>
+      <div class="tag-row"><span class="tag tag-v">映像</span></div>
+      <div class="field-group">
+        <div class="editable visual">丹波の美しい夕景。再生された家を後にし、一歩ずつ踏みしめるように歩いていく西垣の背中。
+テロップ：「情熱大陸風」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-n">ナレーション</span></div>
+      <div class="field-group">
+        <div class="editable narration">「西垣雄一。今日も、謙虚さと粘り強さを胸に、空き家再生への情熱と向き合っている」</div>
+      </div>
+      <div class="tag-row"><span class="tag tag-s">SE / BGM</span></div>
+      <div class="field-group">
+        <div class="editable se">BGM、静かに高まり、フェードアウト。</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /scenes -->
+
+<div id="toast" class="toast"></div>
+
+
+
+
+</body></html>
